@@ -18,7 +18,7 @@ A macOS and Windows desktop app for automating Blender batch rendering and image
 
 ```bash
 # Clone the repo
-git clone https://github.com/JappertjeV/BlenderTools.git
+git clone https://github.com/Veldhuizen-Grafisch-Effect/BlenderTools.git
 cd BlenderTools
 
 # Create and activate a virtual environment
