@@ -23,3 +23,8 @@ dist/
 /tmp/render_progress.txt
 /tmp/render_total.txt
 /tmp/compression_progress.txt
+
+# macOS release: the DMG and its staging folder are build output of
+# .github/workflows/release.yml (and of local test builds), never source.
+*.dmg
+dmg_stage/
