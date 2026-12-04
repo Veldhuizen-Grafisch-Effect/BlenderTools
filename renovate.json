@@ -1,0 +1,132 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": "Copy of the shared VGE Renovate preset (ci-workflows/default.json, 03-12-2026). This repo is public and ci-workflows is private: the hosted Renovate does not let a public repo read a private preset (\"Cannot find preset's package\", issue #2). When the preset changes, copy it here again.",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "docker:pinDigests",
+    ":disableDependencyDashboard"
+  ],
+  "timezone": "Europe/Amsterdam",
+  "schedule": [
+    "before 6am on saturday"
+  ],
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "minimumReleaseAge": "3 days",
+  "internalChecksFilter": "strict",
+  "platformAutomerge": false,
+  "automergeType": "pr",
+  "assignees": [
+    "JappertjeV"
+  ],
+  "assignAutomerge": false,
+  "labels": [
+    "afhankelijkheden"
+  ],
+  "prHeader": "## Wat verandert er\nRenovate werkt een of meer pakketten bij (zie de tabel hieronder). Er verandert niets aan wat de app doet, tenzij de release notes iets anders zeggen.\n\n## Risico\nLaag bij een kleine update (patch of minor), hoger bij een grote (major): die kan iets breken. De controles op deze PR moeten groen zijn.\n\n## Nakijken vóór samenvoegen\nAlleen of de controles groen zijn. Bij een grote update: kijk in de release notes hieronder naar 'breaking changes'. Groen en klein? Samenvoegen.",
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on saturday"
+    ],
+    "description": "Also refreshes indirect production packages, so a person merges it."
+  },
+  "osvVulnerabilityAlerts": true,
+  "vulnerabilityAlerts": {
+    "schedule": [
+      "at any time"
+    ],
+    "minimumReleaseAge": null,
+    "labels": [
+      "beveiliging"
+    ],
+    "assignees": [
+      "JappertjeV"
+    ]
+  },
+  "packageRules": [
+    {
+      "description": "One PR for all minor and patch updates of dev dependencies, merged by Renovate itself once every check is green (not GitHub's auto-merge, which Free does not offer on private repos).",
+      "matchDepTypes": [
+        "devDependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "ontwikkelpakketten (klein)",
+      "automerge": true
+    },
+    {
+      "description": "One PR for all minor and patch updates of production dependencies; a person merges it.",
+      "matchDepTypes": [
+        "dependencies",
+        "requires",
+        "project.dependencies"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "pakketten (klein)"
+    },
+    {
+      "description": "Python requirements files have no dev/prod split; treated as production, so a person merges.",
+      "matchManagers": [
+        "pip_requirements"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "groupName": "pakketten (klein)"
+    },
+    {
+      "description": "Third-party actions run on our runners: always a human look.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "groupName": "GitHub Actions",
+      "automerge": false
+    },
+    {
+      "description": "Our own CI templates: minor and patch go in by themselves once green; they were already reviewed in ci-workflows itself. No waiting period for our own code.",
+      "matchManagers": [
+        "github-actions"
+      ],
+      "matchPackageNames": [
+        "Veldhuizen-Grafisch-Effect/ci-workflows"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "digest"
+      ],
+      "groupName": "CI-sjablonen",
+      "minimumReleaseAge": null,
+      "schedule": [
+        "at any time"
+      ],
+      "automerge": true
+    },
+    {
+      "description": "Docker base images and compose images: grouped, pinned by digest, a person merges.",
+      "matchDatasources": [
+        "docker"
+      ],
+      "groupName": "Docker-images"
+    },
+    {
+      "description": "Major updates: one PR per package, never merged automatically.",
+      "matchUpdateTypes": [
+        "major"
+      ],
+      "automerge": false
+    }
+  ],
+  "prBodyColumns": [
+    "Package",
+    "Change"
+  ]
+}
